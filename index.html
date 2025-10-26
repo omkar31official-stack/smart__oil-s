@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartOils - Healthy Eating Made Simple</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-seedling"></i>
+                <span>SmartOils</span>
+            </div>
+            <div class="nav-links">
+                <a href="#dashboard">Dashboard</a>
+                <a href="#recipes">Recipes</a>
+                <a href="#challenges">Challenges</a>
+                <a href="#about">About</a>
+            </div>
+            <div class="nav-auth">
+                <button class="btn-login" id="loginBtn">Login</button>
+                <button class="btn-signup" id="signupBtn">Sign Up</button>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <span id="userName">User</span>
+                    <button class="btn-logout" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login to SmartOils</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <p>Don't have an account? <a href="#" id="showSignup">Sign up here</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Join SmartOils</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label>Full Name:</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <div class="form-group">
+                    <label>Age:</label>
+                    <input type="number" id="signupAge" required>
+                </div>
+                <div class="form-group">
+                    <label>Weight (kg):</label>
+                    <input type="number" id="signupWeight" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label>Health Goal:</label>
+                    <select id="signupHealthGoal" required>
+                        <option value="Weight Loss">Weight Loss</option>
+                        <option value="Maintain">Maintain Health</option>
+                        <option value="Muscle Gain">Muscle Gain</option>
+                        <option value="Lower Cholesterol">Lower Cholesterol</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Cuisines:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="North Indian"> North Indian</label>
+                        <label><input type="checkbox" value="South Indian"> South Indian</label>
+                        <label><input type="checkbox" value="Chinese"> Chinese</label>
+                        <label><input type="checkbox" value="Italian"> Italian</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Take Control of Your Oil Consumption</h1>
+            <p>SmartOils helps you make healthier choices with AI-powered recommendations, personalized tracking, and delicious low-oil recipes tailored to Indian cuisine.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" id="getStartedBtn">Get Started</button>
+                <button class="btn-secondary">Watch Demo</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <div class="mockup-dashboard">
+                        <div class="mockup-header">
+                            <span>Today's Oil: 15g/20g</span>
+                        </div>
+                        <div class="mockup-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="mockup-recipe">
+                            <h4>Recommended: Low-Oil Dosa</h4>
+                            <p>Only 3g oil per serving</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <h2>Your Health Dashboard</h2>
+            <div class="dashboard-grid">
+                <!-- Oil Tracking Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Oil Consumption Tracker</h3>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="oil-progress">
+                        <div class="progress-circle">
+                            <svg width="120" height="120">
+                                <circle cx="60" cy="60" r="50" stroke="#e0e0e0" stroke-width="8" fill="none"></circle>
+                                <circle cx="60" cy="60" r="50" stroke="#4CAF50" stroke-width="8" fill="none" 
+                                        stroke-dasharray="314" stroke-dashoffset="78.5" transform="rotate(-90 60 60)"></circle>
+                            </svg>
+                            <div class="progress-text">
+                                <span class="progress-value" id="currentOil">0g</span>
+                                <span class="progress-label" id="oilGoal">of 20g goal</span>
+                            </div>
+                        </div>
+                        <div class="oil-stats">
+                            <div class="stat">
+                                <span class="stat-value" id="oilPercentage">0%</span>
+                                <span class="stat-label">Daily Used</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="oilRemaining">20g</span>
+                                <span class="stat-label">Remaining</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-log-oil" id="logOilBtn">
+                        <i class="fas fa-plus"></i>
+                        Log Oil Consumption
+                    </button>
+                </div>
+
+                <!-- Health Insights Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Health Insights</h3>
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="insights" id="healthInsights">
+                        <div class="insight-item positive">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Welcome to SmartOils!</h4>
+                                <p>Start tracking your oil consumption to get personalized insights</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="health-tips">
+                        <h4>Quick Tips</h4>
+                        <ul>
+                            <li>Use non-stick cookware to reduce oil need</li>
+                            <li>Try air frying instead of deep frying</li>
+                            <li>Measure oil with spoons instead of pouring</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Quick Log Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Quick Log</h3>
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="quick-log">
+                        <div class="meal-time">
+                            <button class="time-btn active" data-meal="breakfast">Breakfast</button>
+                            <button class="time-btn" data-meal="lunch">Lunch</button>
+                            <button class="time-btn" data-meal="dinner">Dinner</button>
+                            <button class="time-btn" data-meal="snacks">Snacks</button>
+                        </div>
+                        <div class="oil-input">
+                            <label>Oil Consumed (grams)</label>
+                            <div class="input-group">
+                                <input type="number" id="oilAmount" value="5" min="0" max="50">
+                                <span>g</span>
+                            </div>
+                        </div>
+                        <div class="food-suggestions">
+                            <h4>Common Foods</h4>
+                            <div class="suggestion-chips">
+                                <span class="chip" data-oil="3">Dosa (3g)</span>
+                                <span class="chip" data-oil="8">Samosa (8g)</span>
+                                <span class="chip" data-oil="12">Chicken Curry (12g)</span>
+                                <span class="chip" data-oil="2">Salad (2g)</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary full-width" id="saveLogBtn">Save Entry</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Recipes Section -->
+    <section id="recipes" class="recipes">
+        <div class="container">
+            <h2>AI-Powered Recipe Recommendations</h2>
+            <p class="section-subtitle">Personalized low-oil recipes based on your preferences and health goals</p>
+            
+            <div class="recipe-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="north indian">North Indian</button>
+                <button class="filter-btn" data-filter="south indian">South Indian</button>
+                <button class="filter-btn" data-filter="low-oil">Low Oil (<5g)</button>
+                <button class="filter-btn" data-filter="weight-loss">Weight Loss</button>
+            </div>
+
+            <div class="recipes-grid" id="recipesGrid">
+                <!-- Recipes will be loaded dynamically -->
+                <div class="loading">Loading recipes...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenges Section -->
+    <section id="challenges" class="challenges">
+        <div class="container">
+            <h2>Weekly Health Challenges</h2>
+            <p class="section-subtitle">Join fun challenges to reduce oil consumption and earn rewards</p>
+            
+            <div class="challenges-grid" id="challengesGrid">
+                <!-- Challenges will be loaded dynamically -->
+                <div class="loading">Loading challenges...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurant Partners Section -->
+    <section class="partners">
+        <div class="container">
+            <h2>SmartOils Certified Restaurants</h2>
+            <p class="section-subtitle">Enjoy healthy, low-oil meals at our partner restaurants</p>
+            
+            <div class="partners-grid">
+                <div class="partner-card">
+                    <div class="partner-logo">🍛</div>
+                    <h3>Healthy Bites</h3>
+                    <p>Specializes in low-oil North Indian cuisine</p>
+                    <div class="partner-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>4.5 (120 reviews)</span>
+                    </div>
+                    <button class="btn-partner">View Menu</button>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-logo">🥗</div>
+                    <h3>Green Leaf Cafe</h3>
+                    <p>Fresh salads and healthy continental dishes</p>
+                    <div class="partner-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>5.0 (89 reviews)</span>
+                    </div>
+                    <button class="btn-partner">View Menu</button>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-logo">🍲</div>
+                    <h3>Spice & Health</h3>
+                    <p>Traditional South Indian with modern health twist</p>
+                    <div class="partner-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>4.0 (156 reviews)</span>
+                    </div>
+                    <button class="btn-partner">View Menu</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SmartOils</h3>
+                    <p>Making healthy eating simple and accessible for everyone through technology and innovation.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul>
+                        <li><a href="#">Oil Tracking</a></li>
+                        <li><a href="#">AI Recipes</a></li>
+                        <li><a href="#">Health Challenges</a></li>
+                        <li><a href="#">Restaurant Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">Partnerships</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Download App</h4>
+                    <div class="download-buttons">
+                        <button class="btn-download">
+                            <i class="fab fa-google-play"></i>
+                            Google Play
+                        </button>
+                        <button class="btn-download">
+                            <i class="fab fa-apple"></i>
+                            App Store
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <pre>&copy; 2025 SmartOils | Presented by Team VEDAS06 | for the health of INDIA
+                </pre>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
